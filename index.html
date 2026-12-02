@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ناجي ابن غزة</title>
+<meta name="description" content="كل روابط ناجي ابن غزة بمكان واحد. All of Naji Ibn Gaza's links in one place.">
+<meta property="og:title" content="ناجي ابن غزة">
+<meta property="og:description" content="كل روابط ناجي ابن غزة بمكان واحد. All of Naji Ibn Gaza's links in one place.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://najifamilygaza.github.io/gaza-sea.png">
+<meta property="og:url" content="https://najifamilygaza.github.io/">
+<style>
+  :root { --ink: #251f21; --ink2: #585254; --hairline: #eae9ea; --red: #ed313e; --teal: #73a89a; --sand: #f4efec; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--sand); }
+  body { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); line-height: 1.6; }
+  .card { max-width: 640px; margin: 0 auto; background: #ffffff; min-height: 100vh; padding: 24px; }
+  @media (min-width: 768px) { .card { padding: 36px; } }
+  .banner { background: var(--red); color: #ffffff; border-radius: 16px; padding: 36px 24px; text-align: center; }
+  .banner .name { font-size: 30px; font-weight: 700; line-height: 1.25; }
+  .banner .tagline { margin-top: 8px; font-size: 14px; opacity: 0.92; }
+  @media (min-width: 768px) { .banner .name { font-size: 38px; } }
+  figure { margin: 24px 0 4px; }
+  figure img { width: 100%; border-radius: 16px; display: block; }
+  figcaption { color: var(--ink2); font-size: 12px; margin-top: 8px; }
+  h2 { font-size: 21px; font-weight: 700; margin: 32px 0 8px; }
+  p { margin: 8px 0; }
+  .note { border-inline-start: 3px solid var(--hairline); padding-inline-start: 12px; margin: 8px 0; }
+  .note .t { font-weight: 700; }
+  .note .d { color: var(--ink2); font-size: 14px; }
+  .lang-label { color: var(--ink2); font-size: 12px; margin: 32px 0 8px; }
+  .toggle { display: flex; gap: 8px; }
+  .toggle button { font: inherit; font-size: 14px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--hairline); background: #ffffff; color: var(--ink); cursor: pointer; min-height: 44px; }
+  .toggle button.active { background: var(--teal); border-color: var(--teal); color: #ffffff; font-weight: 600; }
+  .closing { color: var(--ink2); font-size: 12px; margin-top: 32px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="banner">
+    <div class="name" data-ar="ناجي ابن غزة" data-en="Naji Ibn Gaza">ناجي ابن غزة</div>
+    <div class="tagline" data-ar="كل روابطي بمكان واحد" data-en="All my links in one place">كل روابطي بمكان واحد</div>
+  </div>
+  <figure>
+    <img src="gaza-sea.png" alt="رسم توضيحي لبحر غزة وقت الغروب" data-alt-ar="رسم توضيحي لبحر غزة وقت الغروب" data-alt-en="Illustration of the Gaza sea at sunset">
+    <figcaption data-ar="رسم توضيحي، مش صورة حقيقية." data-en="Illustration, not a real photo.">رسم توضيحي، مش صورة حقيقية.</figcaption>
+  </figure>
+  <h2 data-ar="نبذة" data-en="About">نبذة</h2>
+  <p data-ar="ناجي بيحضّر نبذة قصيرة، وبتنضاف هون قريباً." data-en="Naji is writing a short intro. It will appear here soon.">ناجي بيحضّر نبذة قصيرة، وبتنضاف هون قريباً.</p>
+  <h2 data-ar="الروابط" data-en="Links">الروابط</h2>
+  <div class="note">
+    <div class="t" data-ar="لسا ما في روابط" data-en="No links yet">لسا ما في روابط</div>
+    <div class="d" data-ar="أول ما تجهز روابط الحسابات والقنوات بتظهر هون، وكل رابط بيفتح بضغطة." data-en="As soon as Naji's accounts and channels are ready, they'll show up here, each one a tap away.">أول ما تجهز روابط الحسابات والقنوات بتظهر هون، وكل رابط بيفتح بضغطة.</div>
+  </div>
+  <div class="lang-label" data-ar="اللغة" data-en="Language">اللغة</div>
+  <div class="toggle">
+    <button id="btn-ar" class="active" onclick="setLang('ar')">العربية</button>
+    <button id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+  <div class="closing" data-ar="آخر تحديث: ٢ كانون الأول ٢٠٢٦." data-en="Last updated 2 Dec 2026.">آخر تحديث: ٢ كانون الأول ٢٠٢٦.</div>
+</div>
+<script>
+function setLang(lang) {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-ar]').forEach(function (el) {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+  document.querySelectorAll('[data-alt-ar]').forEach(function (el) {
+    el.setAttribute('alt', el.getAttribute('data-alt-' + lang));
+  });
+  document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+}
+setLang(((navigator.language || '').toLowerCase().indexOf('ar') === 0) ? 'ar' : 'en');
+</script>
+</body>
+</html>
