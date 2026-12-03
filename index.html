@@ -15,8 +15,8 @@
   --blue: #1a6fd4;
   --blue-dark: #155cb0;
   --ink: #2b2b2b;
-  --paper: #d5e6fa;
-  --card: #f2f8ff;
+  --paper: #0a2a5e;
+  --card: #d2192c;
 }
 * { box-sizing: border-box; }
 html { min-height: 100%; }
@@ -24,7 +24,7 @@ body {
   margin: 0;
   min-height: 100vh;
   background: var(--paper);
-  color: var(--ink);
+  color: #fff;
   font-family: "Segoe UI", Tahoma, "Noto Sans", Arial, sans-serif;
   border: 6px solid var(--red);
   line-height: 1.6;
@@ -52,8 +52,8 @@ body {
   padding: 6px 10px;
   border: 2px solid var(--red);
   border-radius: 8px;
-  background: #fff;
-  color: var(--ink);
+  background: var(--paper);
+  color: #fff;
   max-width: 60vw;
 }
 .wrap { max-width: 620px; margin: 0 auto; padding: 8px 20px 40px; }
@@ -70,7 +70,7 @@ body {
 section { margin-top: 34px; }
 h2 { font-size: 1.35rem; margin: 0 0 10px; border-bottom: 2px solid var(--red); padding-bottom: 6px; }
 .channel-card {
-  border: 3px solid var(--blue);
+  border: 3px solid var(--red-dark);
   border-radius: 14px;
   background: var(--card);
   padding: 18px;
@@ -87,7 +87,7 @@ h2 { font-size: 1.35rem; margin: 0 0 10px; border-bottom: 2px solid var(--red); 
 }
 .channel-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .channel-head svg { width: 44px; height: 44px; flex: none; }
-.channel-name { font-size: 1.25rem; font-weight: 700; color: var(--blue-dark); }
+.channel-name { font-size: 1.25rem; font-weight: 700; color: #fff; }
 .subscribe-btn {
   display: inline-block;
   background: var(--blue);
@@ -97,16 +97,16 @@ h2 { font-size: 1.35rem; margin: 0 0 10px; border-bottom: 2px solid var(--red); 
   font-size: 1.05rem;
   padding: 12px 26px;
   border-radius: 999px;
-  border: 2px solid var(--blue-dark);
+  border: 3px solid #fff;
 }
 .subscribe-btn:hover, .subscribe-btn:focus-visible { background: var(--blue-dark); }
-a:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+a:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 footer {
   margin-top: 44px;
   text-align: center;
   font-size: 0.85rem;
-  color: #3d4a5a;
-  border-top: 1px solid #b9cdea;
+  color: #fff;
+  border-top: 1px solid #3a5a95;
   padding-top: 14px;
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
