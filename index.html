@@ -76,12 +76,14 @@ h2 { font-size: 1.35rem; margin: 0 0 10px; border-bottom: 2px solid var(--red); 
   padding: 18px;
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 18px;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   text-align: center;
 }
+html[dir="ltr"] .channel-card { flex-direction: row-reverse; }
+.channel-card .subscribe-btn { flex: 1 1 auto; text-align: center; min-width: 0; }
 .link-divider {
   border: 0;
   border-top: 3px solid var(--red);
@@ -132,6 +134,7 @@ footer {
       <p id="about-body">Naji is writing a short intro. It will appear here soon.</p>
     </section>
     <section aria-labelledby="links-h">
+      <!-- To add another app: copy one channel-card block (and the hr divider above it), change the svg logo, the link href and the button id, then add a matching key in I18N and one line in apply(). The logo sits at the right edge automatically. -->
       <h2 id="links-h">Links</h2>
       <div class="channel-card">
         <div class="channel-head">
