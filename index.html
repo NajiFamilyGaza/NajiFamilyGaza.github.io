@@ -15,7 +15,8 @@
   --blue: #1a6fd4;
   --blue-dark: #155cb0;
   --ink: #2b2b2b;
-  --paper: #faf7f2;
+  --paper: #d5e6fa;
+  --card: #f2f8ff;
 }
 * { box-sizing: border-box; }
 html { min-height: 100%; }
@@ -69,9 +70,9 @@ body {
 section { margin-top: 34px; }
 h2 { font-size: 1.35rem; margin: 0 0 10px; border-bottom: 2px solid var(--red); padding-bottom: 6px; }
 .channel-card {
-  border: 3px solid var(--red);
+  border: 3px solid var(--blue);
   border-radius: 14px;
-  background: #fff;
+  background: var(--card);
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -79,9 +80,14 @@ h2 { font-size: 1.35rem; margin: 0 0 10px; border-bottom: 2px solid var(--red); 
   align-items: center;
   text-align: center;
 }
+.link-divider {
+  border: 0;
+  border-top: 3px solid var(--red);
+  margin: 26px 0;
+}
 .channel-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .channel-head svg { width: 44px; height: 44px; flex: none; }
-.channel-name { font-size: 1.25rem; font-weight: 700; }
+.channel-name { font-size: 1.25rem; font-weight: 700; color: var(--blue-dark); }
 .subscribe-btn {
   display: inline-block;
   background: var(--blue);
@@ -99,8 +105,8 @@ footer {
   margin-top: 44px;
   text-align: center;
   font-size: 0.85rem;
-  color: #666;
-  border-top: 1px solid #e5ded4;
+  color: #3d4a5a;
+  border-top: 1px solid #b9cdea;
   padding-top: 14px;
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -135,6 +141,16 @@ footer {
         </div>
         <a class="subscribe-btn" id="subscribe-btn" href="https://youtube.com/@najifamilygaza" target="_blank" rel="noopener">اضغط هنا للاشتراك</a>
       </div>
+      <hr class="link-divider" aria-hidden="true">
+      <div class="channel-card">
+        <div class="channel-head">
+          <svg viewBox="0 0 24 24" role="img" aria-label="WhatsApp" focusable="false">
+            <path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          <span class="channel-name" lang="ar">واتساب ناجي</span>
+        </div>
+        <a class="subscribe-btn" id="whatsapp-btn" href="https://wa.me/972592210798" target="_blank" rel="noopener">اضغط هنا لمراسلتي عبر واتساب</a>
+      </div>
     </section>
   </main>
   <footer>
@@ -148,31 +164,31 @@ footer {
   var NAME_AR = "ناجي ابن غزة";
   var NAME_LATIN = "Naji Ibn Gaza";
   var I18N = {
-    en: { name: NAME_LATIN, skip: "Skip to content", tagline: "All my links in one place", about: "About", aboutBody: "Naji is writing a short intro. It will appear here soon.", links: "Links", subscribe: "Click here to subscribe", language: "Language", updated: "Last updated", native: "English" },
-    ar: { name: NAME_AR, skip: "انتقل إلى المحتوى", tagline: "كل روابطي في مكان واحد", about: "نبذة", aboutBody: "ناجي يكتب نبذة قصيرة. ستظهر هنا قريبًا.", links: "الروابط", subscribe: "اضغط هنا للاشتراك", language: "اللغة", updated: "آخر تحديث", native: "العربية", rtl: true },
-    fr: { name: NAME_LATIN, skip: "Aller au contenu", tagline: "Tous mes liens au même endroit", about: "À propos", aboutBody: "Naji rédige une courte présentation. Elle apparaîtra ici bientôt.", links: "Liens", subscribe: "Cliquez ici pour vous abonner", language: "Langue", updated: "Dernière mise à jour", native: "Français" },
-    es: { name: NAME_LATIN, skip: "Saltar al contenido", tagline: "Todos mis enlaces en un solo lugar", about: "Acerca de", aboutBody: "Naji está escribiendo una breve presentación. Aparecerá aquí pronto.", links: "Enlaces", subscribe: "Haz clic aquí para suscribirte", language: "Idioma", updated: "Última actualización", native: "Español" },
-    de: { name: NAME_LATIN, skip: "Zum Inhalt springen", tagline: "Alle meine Links an einem Ort", about: "Über mich", aboutBody: "Naji schreibt gerade eine kurze Vorstellung. Sie erscheint hier bald.", links: "Links", subscribe: "Hier klicken zum Abonnieren", language: "Sprache", updated: "Zuletzt aktualisiert", native: "Deutsch" },
-    tr: { name: NAME_LATIN, skip: "İçeriğe atla", tagline: "Tüm bağlantılarım tek bir yerde", about: "Hakkında", aboutBody: "Naji kısa bir tanıtım yazıyor. Yakında burada olacak.", links: "Bağlantılar", subscribe: "Abone olmak için buraya tıklayın", language: "Dil", updated: "Son güncelleme", native: "Türkçe" },
-    ru: { name: NAME_LATIN, skip: "Перейти к содержимому", tagline: "Все мои ссылки в одном месте", about: "О себе", aboutBody: "Наджи пишет короткое представление. Скоро оно появится здесь.", links: "Ссылки", subscribe: "Нажмите здесь, чтобы подписаться", language: "Язык", updated: "Последнее обновление", native: "Русский" },
-    zh: { name: NAME_LATIN, skip: "跳到主要内容", tagline: "我的所有链接都在这里", about: "关于", aboutBody: "Naji 正在写一段简短介绍，很快就会显示在这里。", links: "链接", subscribe: "点击这里订阅", language: "语言", updated: "最后更新", native: "中文" },
-    ja: { name: NAME_LATIN, skip: "コンテンツへスキップ", tagline: "すべてのリンクをひとつの場所に", about: "紹介", aboutBody: "Naji の自己紹介を準備中です。まもなくここに表示されます。", links: "リンク", subscribe: "登録はこちらをクリック", language: "言語", updated: "最終更新", native: "日本語" },
-    ko: { name: NAME_LATIN, skip: "본문으로 건너뛰기", tagline: "모든 링크를 한 곳에", about: "소개", aboutBody: "Naji의 짧은 소개를 준비 중입니다. 곧 여기에 표시됩니다.", links: "링크", subscribe: "구독하려면 여기를 클릭하세요", language: "언어", updated: "마지막 업데이트", native: "한국어" },
-    hi: { name: NAME_LATIN, skip: "सामग्री पर जाएं", tagline: "मेरे सभी लिंक एक ही जगह", about: "परिचय", aboutBody: "नाजी एक छोटा परिचय लिख रहे हैं। यह जल्द ही यहाँ दिखेगा।", links: "लिंक", subscribe: "सब्सक्राइब करने के लिए यहाँ क्लिक करें", language: "भाषा", updated: "अंतिम अपडेट", native: "हिन्दी" },
-    ur: { name: NAME_LATIN, skip: "مواد پر جائیں", tagline: "میرے تمام لنکس ایک جگہ", about: "تعارف", aboutBody: "ناجی مختصر تعارف لکھ رہے ہیں۔ جلد یہاں نظر آئے گا۔", links: "لنکس", subscribe: "سبسکرائب کے لیے یہاں کلک کریں", language: "زبان", updated: "آخری اپڈیٹ", native: "اردو", rtl: true },
-    bn: { name: NAME_LATIN, skip: "বিষয়বস্তুতে যান", tagline: "আমার সব লিংক এক জায়গায়", about: "পরিচিতি", aboutBody: "নাজি একটি সংক্ষিপ্ত পরিচিতি লিখছেন। শীঘ্রই এখানে দেখা যাবে।", links: "লিংক", subscribe: "সাবস্ক্রাইব করতে এখানে ক্লিক করুন", language: "ভাষা", updated: "সর্বশেষ হালনাগাদ", native: "বাংলা" },
-    id: { name: NAME_LATIN, skip: "Lewati ke konten", tagline: "Semua tautan saya di satu tempat", about: "Tentang", aboutBody: "Naji sedang menulis perkenalan singkat. Akan segera muncul di sini.", links: "Tautan", subscribe: "Klik di sini untuk berlangganan", language: "Bahasa", updated: "Terakhir diperbarui", native: "Indonesia" },
-    ms: { name: NAME_LATIN, skip: "Langkau ke kandungan", tagline: "Semua pautan saya di satu tempat", about: "Perihal", aboutBody: "Naji sedang menulis pengenalan ringkas. Ia akan muncul di sini tidak lama lagi.", links: "Pautan", subscribe: "Klik di sini untuk melanggan", language: "Bahasa", updated: "Kemas kini terakhir", native: "Melayu" },
-    pt: { name: NAME_LATIN, skip: "Pular para o conteúdo", tagline: "Todos os meus links em um só lugar", about: "Sobre", aboutBody: "Naji está escrevendo uma breve apresentação. Ela aparecerá aqui em breve.", links: "Links", subscribe: "Clique aqui para se inscrever", language: "Idioma", updated: "Última atualização", native: "Português" },
-    it: { name: NAME_LATIN, skip: "Vai al contenuto", tagline: "Tutti i miei link in un unico posto", about: "Chi sono", aboutBody: "Naji sta scrivendo una breve presentazione. Apparirà qui presto.", links: "Link", subscribe: "Clicca qui per iscriverti", language: "Lingua", updated: "Ultimo aggiornamento", native: "Italiano" },
-    nl: { name: NAME_LATIN, skip: "Naar inhoud", tagline: "Al mijn links op één plek", about: "Over mij", aboutBody: "Naji schrijft een korte introductie. Die verschijnt hier binnenkort.", links: "Links", subscribe: "Klik hier om je te abonneren", language: "Taal", updated: "Laatst bijgewerkt", native: "Nederlands" },
-    pl: { name: NAME_LATIN, skip: "Przejdź do treści", tagline: "Wszystkie moje linki w jednym miejscu", about: "O mnie", aboutBody: "Naji pisze krótkie przedstawienie. Wkrótce pojawi się tutaj.", links: "Linki", subscribe: "Kliknij tutaj, aby subskrybować", language: "Język", updated: "Ostatnia aktualizacja", native: "Polski" },
-    sv: { name: NAME_LATIN, skip: "Hoppa till innehåll", tagline: "Alla mina länkar på ett ställe", about: "Om mig", aboutBody: "Naji skriver en kort presentation. Den visas här snart.", links: "Länkar", subscribe: "Klicka här för att prenumerera", language: "Språk", updated: "Senast uppdaterad", native: "Svenska" },
-    fa: { name: NAME_LATIN, skip: "پرش به محتوا", tagline: "همه پیوندهای من در یک جا", about: "درباره", aboutBody: "ناجی در حال نوشتن معرفی کوتاه است. به‌زودی اینجا نمایش داده می‌شود.", links: "پیوندها", subscribe: "برای عضویت اینجا کلیک کنید", language: "زبان", updated: "آخرین به‌روزرسانی", native: "فارسی", rtl: true },
-    he: { name: NAME_LATIN, skip: "דלג לתוכן", tagline: "כל הקישורים שלי במקום אחד", about: "אודות", aboutBody: "נאג'י כותב הצגה קצרה. היא תופיע כאן בקרוב.", links: "קישורים", subscribe: "לחצו כאן להרשמה כמנויים", language: "שפה", updated: "עודכן לאחרונה", native: "עברית", rtl: true },
-    el: { name: NAME_LATIN, skip: "Μετάβαση στο περιεχόμενο", tagline: "Όλοι οι σύνδεσμοί μου σε ένα μέρος", about: "Σχετικά", aboutBody: "Ο Naji γράφει μια σύντομη παρουσίαση. Θα εμφανιστεί εδώ σύντομα.", links: "Σύνδεσμοι", subscribe: "Κάντε κλικ εδώ για εγγραφή", language: "Γλώσσα", updated: "Τελευταία ενημέρωση", native: "Ελληνικά" },
-    uk: { name: NAME_LATIN, skip: "Перейти до вмісту", tagline: "Усі мої посилання в одному місці", about: "Про мене", aboutBody: "Наджі пише коротке представлення. Незабаром воно з'явиться тут.", links: "Посилання", subscribe: "Натисніть тут, щоб підписатися", language: "Мова", updated: "Останнє оновлення", native: "Українська" },
-    sw: { name: NAME_LATIN, skip: "Ruka hadi maudhui", tagline: "Viungo vyangu vyote mahali pamoja", about: "Kuhusu", aboutBody: "Naji anaandika utangulizi mfupi. Utaonekana hapa hivi karibuni.", links: "Viungo", subscribe: "Bofya hapa kujiandikisha", language: "Lugha", updated: "Imesasishwa mwisho", native: "Kiswahili" }
+    en: { name: NAME_LATIN, skip: "Skip to content", tagline: "All my links in one place", about: "About", aboutBody: "Naji is writing a short intro. It will appear here soon.", links: "Links", subscribe: "Click here to subscribe", whatsapp: "Click here to message me on WhatsApp", language: "Language", updated: "Last updated", native: "English" },
+    ar: { name: NAME_AR, skip: "انتقل إلى المحتوى", tagline: "كل روابطي في مكان واحد", about: "نبذة", aboutBody: "ناجي يكتب نبذة قصيرة. ستظهر هنا قريبًا.", links: "الروابط", subscribe: "اضغط هنا للاشتراك", whatsapp: "اضغط هنا لمراسلتي عبر واتساب", language: "اللغة", updated: "آخر تحديث", native: "العربية", rtl: true },
+    fr: { name: NAME_LATIN, skip: "Aller au contenu", tagline: "Tous mes liens au même endroit", about: "À propos", aboutBody: "Naji rédige une courte présentation. Elle apparaîtra ici bientôt.", links: "Liens", subscribe: "Cliquez ici pour vous abonner", whatsapp: "Cliquez ici pour m'écrire sur WhatsApp", language: "Langue", updated: "Dernière mise à jour", native: "Français" },
+    es: { name: NAME_LATIN, skip: "Saltar al contenido", tagline: "Todos mis enlaces en un solo lugar", about: "Acerca de", aboutBody: "Naji está escribiendo una breve presentación. Aparecerá aquí pronto.", links: "Enlaces", subscribe: "Haz clic aquí para suscribirte", whatsapp: "Haz clic aquí para escribirme por WhatsApp", language: "Idioma", updated: "Última actualización", native: "Español" },
+    de: { name: NAME_LATIN, skip: "Zum Inhalt springen", tagline: "Alle meine Links an einem Ort", about: "Über mich", aboutBody: "Naji schreibt gerade eine kurze Vorstellung. Sie erscheint hier bald.", links: "Links", subscribe: "Hier klicken zum Abonnieren", whatsapp: "Hier klicken, um mir auf WhatsApp zu schreiben", language: "Sprache", updated: "Zuletzt aktualisiert", native: "Deutsch" },
+    tr: { name: NAME_LATIN, skip: "İçeriğe atla", tagline: "Tüm bağlantılarım tek bir yerde", about: "Hakkında", aboutBody: "Naji kısa bir tanıtım yazıyor. Yakında burada olacak.", links: "Bağlantılar", subscribe: "Abone olmak için buraya tıklayın", whatsapp: "WhatsApp'tan bana yazmak için buraya tıklayın", language: "Dil", updated: "Son güncelleme", native: "Türkçe" },
+    ru: { name: NAME_LATIN, skip: "Перейти к содержимому", tagline: "Все мои ссылки в одном месте", about: "О себе", aboutBody: "Наджи пишет короткое представление. Скоро оно появится здесь.", links: "Ссылки", subscribe: "Нажмите здесь, чтобы подписаться", whatsapp: "Нажмите здесь, чтобы написать мне в WhatsApp", language: "Язык", updated: "Последнее обновление", native: "Русский" },
+    zh: { name: NAME_LATIN, skip: "跳到主要内容", tagline: "我的所有链接都在这里", about: "关于", aboutBody: "Naji 正在写一段简短介绍，很快就会显示在这里。", links: "链接", subscribe: "点击这里订阅", whatsapp: "点击这里通过 WhatsApp 给我发消息", language: "语言", updated: "最后更新", native: "中文" },
+    ja: { name: NAME_LATIN, skip: "コンテンツへスキップ", tagline: "すべてのリンクをひとつの場所に", about: "紹介", aboutBody: "Naji の自己紹介を準備中です。まもなくここに表示されます。", links: "リンク", subscribe: "登録はこちらをクリック", whatsapp: "WhatsAppでのメッセージはこちらをクリック", language: "言語", updated: "最終更新", native: "日本語" },
+    ko: { name: NAME_LATIN, skip: "본문으로 건너뛰기", tagline: "모든 링크를 한 곳에", about: "소개", aboutBody: "Naji의 짧은 소개를 준비 중입니다. 곧 여기에 표시됩니다.", links: "링크", subscribe: "구독하려면 여기를 클릭하세요", whatsapp: "WhatsApp으로 메시지를 보내려면 여기를 클릭하세요", language: "언어", updated: "마지막 업데이트", native: "한국어" },
+    hi: { name: NAME_LATIN, skip: "सामग्री पर जाएं", tagline: "मेरे सभी लिंक एक ही जगह", about: "परिचय", aboutBody: "नाजी एक छोटा परिचय लिख रहे हैं। यह जल्द ही यहाँ दिखेगा।", links: "लिंक", subscribe: "सब्सक्राइब करने के लिए यहाँ क्लिक करें", whatsapp: "WhatsApp पर मुझे मैसेज करने के लिए यहाँ क्लिक करें", language: "भाषा", updated: "अंतिम अपडेट", native: "हिन्दी" },
+    ur: { name: NAME_LATIN, skip: "مواد پر جائیں", tagline: "میرے تمام لنکس ایک جگہ", about: "تعارف", aboutBody: "ناجی مختصر تعارف لکھ رہے ہیں۔ جلد یہاں نظر آئے گا۔", links: "لنکس", subscribe: "سبسکرائب کے لیے یہاں کلک کریں", whatsapp: "واٹس ایپ پر مجھے پیغام بھیجنے کے لیے یہاں کلک کریں", language: "زبان", updated: "آخری اپڈیٹ", native: "اردو", rtl: true },
+    bn: { name: NAME_LATIN, skip: "বিষয়বস্তুতে যান", tagline: "আমার সব লিংক এক জায়গায়", about: "পরিচিতি", aboutBody: "নাজি একটি সংক্ষিপ্ত পরিচিতি লিখছেন। শীঘ্রই এখানে দেখা যাবে।", links: "লিংক", subscribe: "সাবস্ক্রাইব করতে এখানে ক্লিক করুন", whatsapp: "হোয়াটসঅ্যাপে আমাকে মেসেজ করতে এখানে ক্লিক করুন", language: "ভাষা", updated: "সর্বশেষ হালনাগাদ", native: "বাংলা" },
+    id: { name: NAME_LATIN, skip: "Lewati ke konten", tagline: "Semua tautan saya di satu tempat", about: "Tentang", aboutBody: "Naji sedang menulis perkenalan singkat. Akan segera muncul di sini.", links: "Tautan", subscribe: "Klik di sini untuk berlangganan", whatsapp: "Klik di sini untuk mengirimi saya pesan di WhatsApp", language: "Bahasa", updated: "Terakhir diperbarui", native: "Indonesia" },
+    ms: { name: NAME_LATIN, skip: "Langkau ke kandungan", tagline: "Semua pautan saya di satu tempat", about: "Perihal", aboutBody: "Naji sedang menulis pengenalan ringkas. Ia akan muncul di sini tidak lama lagi.", links: "Pautan", subscribe: "Klik di sini untuk melanggan", whatsapp: "Klik di sini untuk menghantar mesej kepada saya di WhatsApp", language: "Bahasa", updated: "Kemas kini terakhir", native: "Melayu" },
+    pt: { name: NAME_LATIN, skip: "Pular para o conteúdo", tagline: "Todos os meus links em um só lugar", about: "Sobre", aboutBody: "Naji está escrevendo uma breve apresentação. Ela aparecerá aqui em breve.", links: "Links", subscribe: "Clique aqui para se inscrever", whatsapp: "Clique aqui para me enviar mensagem no WhatsApp", language: "Idioma", updated: "Última atualização", native: "Português" },
+    it: { name: NAME_LATIN, skip: "Vai al contenuto", tagline: "Tutti i miei link in un unico posto", about: "Chi sono", aboutBody: "Naji sta scrivendo una breve presentazione. Apparirà qui presto.", links: "Link", subscribe: "Clicca qui per iscriverti", whatsapp: "Clicca qui per scrivermi su WhatsApp", language: "Lingua", updated: "Ultimo aggiornamento", native: "Italiano" },
+    nl: { name: NAME_LATIN, skip: "Naar inhoud", tagline: "Al mijn links op één plek", about: "Over mij", aboutBody: "Naji schrijft een korte introductie. Die verschijnt hier binnenkort.", links: "Links", subscribe: "Klik hier om je te abonneren", whatsapp: "Klik hier om me een bericht te sturen op WhatsApp", language: "Taal", updated: "Laatst bijgewerkt", native: "Nederlands" },
+    pl: { name: NAME_LATIN, skip: "Przejdź do treści", tagline: "Wszystkie moje linki w jednym miejscu", about: "O mnie", aboutBody: "Naji pisze krótkie przedstawienie. Wkrótce pojawi się tutaj.", links: "Linki", subscribe: "Kliknij tutaj, aby subskrybować", whatsapp: "Kliknij tutaj, aby napisać do mnie na WhatsApp", language: "Język", updated: "Ostatnia aktualizacja", native: "Polski" },
+    sv: { name: NAME_LATIN, skip: "Hoppa till innehåll", tagline: "Alla mina länkar på ett ställe", about: "Om mig", aboutBody: "Naji skriver en kort presentation. Den visas här snart.", links: "Länkar", subscribe: "Klicka här för att prenumerera", whatsapp: "Klicka här för att skicka meddelande till mig på WhatsApp", language: "Språk", updated: "Senast uppdaterad", native: "Svenska" },
+    fa: { name: NAME_LATIN, skip: "پرش به محتوا", tagline: "همه پیوندهای من در یک جا", about: "درباره", aboutBody: "ناجی در حال نوشتن معرفی کوتاه است. به‌زودی اینجا نمایش داده می‌شود.", links: "پیوندها", subscribe: "برای عضویت اینجا کلیک کنید", whatsapp: "برای پیام دادن به من در واتس‌اپ اینجا کلیک کنید", language: "زبان", updated: "آخرین به‌روزرسانی", native: "فارسی", rtl: true },
+    he: { name: NAME_LATIN, skip: "דלג לתוכן", tagline: "כל הקישורים שלי במקום אחד", about: "אודות", aboutBody: "נאג'י כותב הצגה קצרה. היא תופיע כאן בקרוב.", links: "קישורים", subscribe: "לחצו כאן להרשמה כמנויים", whatsapp: "לחצו כאן לשליחת הודעה אליי בוואטסאפ", language: "שפה", updated: "עודכן לאחרונה", native: "עברית", rtl: true },
+    el: { name: NAME_LATIN, skip: "Μετάβαση στο περιεχόμενο", tagline: "Όλοι οι σύνδεσμοί μου σε ένα μέρος", about: "Σχετικά", aboutBody: "Ο Naji γράφει μια σύντομη παρουσίαση. Θα εμφανιστεί εδώ σύντομα.", links: "Σύνδεσμοι", subscribe: "Κάντε κλικ εδώ για εγγραφή", whatsapp: "Κάντε κλικ εδώ για να μου στείλετε μήνυμα στο WhatsApp", language: "Γλώσσα", updated: "Τελευταία ενημέρωση", native: "Ελληνικά" },
+    uk: { name: NAME_LATIN, skip: "Перейти до вмісту", tagline: "Усі мої посилання в одному місці", about: "Про мене", aboutBody: "Наджі пише коротке представлення. Незабаром воно з'явиться тут.", links: "Посилання", subscribe: "Натисніть тут, щоб підписатися", whatsapp: "Натисніть тут, щоб написати мені в WhatsApp", language: "Мова", updated: "Останнє оновлення", native: "Українська" },
+    sw: { name: NAME_LATIN, skip: "Ruka hadi maudhui", tagline: "Viungo vyangu vyote mahali pamoja", about: "Kuhusu", aboutBody: "Naji anaandika utangulizi mfupi. Utaonekana hapa hivi karibuni.", links: "Viungo", subscribe: "Bofya hapa kujiandikisha", whatsapp: "Bofya hapa kunitumia ujumbe kwa WhatsApp", language: "Lugha", updated: "Imesasishwa mwisho", native: "Kiswahili" }
   };
   var UPDATED = new Date(2026, 11, 3);
   var select = document.getElementById("lang-select");
@@ -204,6 +220,7 @@ footer {
     document.getElementById("about-body").textContent = d.aboutBody;
     document.getElementById("links-h").textContent = d.links;
     document.getElementById("subscribe-btn").textContent = d.subscribe;
+    document.getElementById("whatsapp-btn").textContent = d.whatsapp;
     document.getElementById("lang-label").textContent = d.language;
     document.getElementById("updated-prefix").textContent = d.updated + " ";
     try {
