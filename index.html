@@ -199,6 +199,13 @@ body.splash-open { overflow: hidden; }
   </div>
 </div>
 <a class="skip-link" href="#main" id="skip-link">Skip to content</a>
+<dialog id="usdt-prompt" aria-labelledby="usdt-prompt-title" aria-describedby="usdt-prompt-copy"><form method="dialog"><button id="usdt-prompt-close" aria-label="إغلاق / Close" autofocus>×</button></form>
+<h2 id="usdt-prompt-title"><span lang="ar" dir="rtl">تبرّع الآن عن طريق USDT</span><span lang="en" dir="ltr">Donate now with USDT</span></h2>
+<p id="usdt-prompt-copy"><span lang="ar" dir="rtl">إذا بتقدر، دعمك بيساعد عائلة ناجي في غزة.</span><span lang="en" dir="ltr">If you can, your support helps Naji’s family in Gaza.</span></p>
+<a href="https://najifamilygaza.github.io/donate/" target="_blank" rel="noopener"><span lang="ar" dir="rtl">افتح صفحة التبرع</span><span lang="en" dir="ltr">Open the donation page</span></a></dialog>
+<style>
+#usdt-prompt{width:min(92%,410px);max-height:calc(100% - 24px);box-sizing:border-box;border:3px solid var(--red);border-radius:16px;padding:48px 17px 20px;background:var(--paper);color:#fff;text-align:center;position:fixed;box-shadow:0 16px 50px #0008}#usdt-prompt::backdrop{background:#0009}#usdt-prompt span{display:block;unicode-bidi:isolate}#usdt-prompt h2{border:0;margin:0;padding:0;font-size:1.32rem}#usdt-prompt h2 span[lang=en]{font-size:.87em;margin-top:5px}#usdt-prompt p{margin:14px 0 17px;color:#eef4ff}#usdt-prompt p span[lang=en]{font-size:.91em;margin-top:4px}#usdt-prompt a{display:block;border:2px solid #fff;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:750;padding:8px 10px}#usdt-prompt-close{position:absolute;top:7px;right:8px;width:40px;height:40px;background:transparent;color:#fff;border:2px solid #fff;border-radius:50%;font:700 25px/1 system-ui;cursor:pointer}#usdt-prompt a:focus-visible,#usdt-prompt-close:focus-visible{outline:2px solid white;outline-offset:2px}
+</style>
 <div class="lang-bar">
   <label for="lang-select" id="lang-label">Language</label>
   <div id="g-slot" hidden></div>
@@ -521,7 +528,7 @@ body.splash-open { overflow: hidden; }
     countEl.textContent = n;
     var timer = setInterval(function () {
       n--;
-      if (n <= 0) { clearInterval(timer); close(); }
+      if (n <= 0) { clearInterval(timer); close(); var d = document.getElementById("usdt-prompt"); if (d && typeof d.showModal === "function") d.showModal(); }
       else { countEl.textContent = n; }
     }, 1000);
     splash.addEventListener("click", function () { clearInterval(timer); close(); });
