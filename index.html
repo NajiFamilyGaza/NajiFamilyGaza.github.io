@@ -199,10 +199,10 @@ body.splash-open { overflow: hidden; }
   </div>
 </div>
 <a class="skip-link" href="#main" id="skip-link">Skip to content</a>
-<dialog id="usdt-prompt" aria-labelledby="usdt-prompt-title" aria-describedby="usdt-prompt-copy"><form method="dialog"><button id="usdt-prompt-close" aria-label="إغلاق / Close" autofocus>×</button></form>
-<h2 id="usdt-prompt-title"><span lang="ar" dir="rtl">تبرّع الآن عن طريق USDT</span><span lang="en" dir="ltr">Donate now with USDT</span></h2>
-<p id="usdt-prompt-copy"><span lang="ar" dir="rtl">إذا بتقدر، دعمك بيساعد عائلة ناجي في غزة.</span><span lang="en" dir="ltr">If you can, your support helps Naji’s family in Gaza.</span></p>
-<a href="https://najifamilygaza.github.io/donate/" target="_blank" rel="noopener"><span lang="ar" dir="rtl">افتح صفحة التبرع</span><span lang="en" dir="ltr">Open the donation page</span></a></dialog>
+<dialog id="usdt-prompt" aria-labelledby="usdt-prompt-title" aria-describedby="usdt-prompt-copy"><form method="dialog"><button id="usdt-prompt-close" aria-label="Close" autofocus>×</button></form>
+<h2 id="usdt-prompt-title">Donate now with USDT</h2>
+<p id="usdt-prompt-copy">If you can, your support helps Naji’s family in Gaza.</p>
+<a href="https://najifamilygaza.github.io/donate/" target="_blank" rel="noopener">Open the donation page</a></dialog>
 <style>
 #usdt-prompt{width:min(92%,410px);max-height:calc(100% - 24px);box-sizing:border-box;border:3px solid var(--red);border-radius:16px;padding:48px 17px 20px;background:var(--paper);color:#fff;text-align:center;position:fixed;box-shadow:0 16px 50px #0008}#usdt-prompt::backdrop{background:#0009}#usdt-prompt span{display:block;unicode-bidi:isolate}#usdt-prompt h2{border:0;margin:0;padding:0;font-size:1.32rem}#usdt-prompt h2 span[lang=en]{font-size:.87em;margin-top:5px}#usdt-prompt p{margin:14px 0 17px;color:#eef4ff}#usdt-prompt p span[lang=en]{font-size:.91em;margin-top:4px}#usdt-prompt a{display:block;border:2px solid #fff;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:750;padding:8px 10px}#usdt-prompt-close{position:absolute;top:7px;right:8px;width:40px;height:40px;background:transparent;color:#fff;border:2px solid #fff;border-radius:50%;font:700 25px/1 system-ui;cursor:pointer}#usdt-prompt a:focus-visible,#usdt-prompt-close:focus-visible{outline:2px solid white;outline-offset:2px}
 </style>
@@ -448,7 +448,13 @@ body.splash-open { overflow: hidden; }
     }
     return "en";
   }
+  var usdtText = {"en":["Donate now with USDT","If you can, your support helps Naji’s family in Gaza.","Open the donation page","Close"],"ar":["تبرّع الآن عن طريق USDT","إذا بتقدر، دعمك بيساعد عائلة ناجي في غزة.","افتح صفحة التبرع","إغلاق"],"fr":["Faire un don en USDT","Si vous le pouvez, votre soutien aide la famille de Naji à Gaza.","Ouvrir la page de don","Fermer"],"es":["Dona ahora con USDT","Si puedes, tu ayuda apoya a la familia de Naji en Gaza.","Abrir la página de donación","Cerrar"],"de":["Jetzt mit USDT spenden","Wenn du kannst, unterstütze Najis Familie in Gaza.","Spendenseite öffnen","Schließen"],"tr":["Şimdi USDT ile bağış yapın","Desteğiniz Gazze’deki Naji ailesine yardımcı olur.","Bağış sayfasını aç","Kapat"],"ru":["Пожертвовать в USDT","Если можете, поддержите семью Наджи в Газе.","Открыть страницу пожертвований","Закрыть"],"zh":["立即捐赠 USDT","如果可以，欢迎支持在加沙的纳吉一家。","打开捐款页面","关闭"],"ja":["今すぐUSDTで寄付","ガザのナジ一家へのご支援をお願いします。","寄付ページを開く","閉じる"],"ko":["지금 USDT로 기부","가능하시다면 가자지구 나지 가족을 도와주세요.","기부 페이지 열기","닫기"],"hi":["अभी USDT में दान करें","अगर संभव हो, ग़ज़ा में नाजी के परिवार की मदद करें।","दान पेज खोलें","बंद करें"],"ur":["ابھی USDT کے ذریعے عطیہ کریں","اگر ممکن ہو تو غزہ میں ناجی کے خاندان کی مدد کریں۔","عطیے کا صفحہ کھولیں","بند کریں"],"bn":["এখনই USDT দিয়ে দান করুন","পারলে গাজায় নাজির পরিবারকে সহায়তা করুন।","দান পৃষ্ঠা খুলুন","বন্ধ করুন"],"id":["Donasi dengan USDT sekarang","Jika bisa, bantu keluarga Naji di Gaza.","Buka halaman donasi","Tutup"],"ms":["Derma sekarang dengan USDT","Jika mampu, sokong keluarga Naji di Gaza.","Buka halaman derma","Tutup"],"pt":["Doe agora com USDT","Se puder, ajude a família de Naji em Gaza.","Abrir página de doação","Fechar"],"it":["Dona ora con USDT","Se puoi, aiuta la famiglia di Naji a Gaza.","Apri la pagina delle donazioni","Chiudi"],"nl":["Doneer nu met USDT","Help als je kunt de familie van Naji in Gaza.","Open de donatiepagina","Sluiten"],"pl":["Przekaż USDT teraz","Jeśli możesz, pomóż rodzinie Nadżiego w Gazie.","Otwórz stronę darowizn","Zamknij"],"sv":["Donera med USDT nu","Om du kan, stöd Najis familj i Gaza.","Öppna donationssidan","Stäng"],"fa":["همین حالا با USDT کمک کنید","اگر می‌توانید، به خانواده ناجی در غزه کمک کنید.","باز کردن صفحه کمک","بستن"],"he":["תרמו עכשיו ב־USDT","אם תוכלו, עזרו למשפחתו של נאג׳י בעזה.","פתיחת דף התרומות","סגירה"],"el":["Δωρίστε τώρα με USDT","Αν μπορείτε, στηρίξτε την οικογένεια του Νάτζι στη Γάζα.","Ανοίξτε τη σελίδα δωρεών","Κλείσιμο"],"uk":["Пожертвувати в USDT зараз","Якщо можете, допоможіть родині Наджі в Газі.","Відкрити сторінку пожертв","Закрити"],"sw":["Changia kwa USDT sasa","Ukiweza, saidia familia ya Naji huko Gaza.","Fungua ukurasa wa michango","Funga"]};
   function apply(code, announce) {
+    var popup = usdtText[code] || usdtText.en;
+    document.getElementById("usdt-prompt-title").textContent = popup[0];
+    document.getElementById("usdt-prompt-copy").textContent = popup[1];
+    document.querySelector("#usdt-prompt a").textContent = popup[2];
+    document.getElementById("usdt-prompt-close").setAttribute("aria-label", popup[3]);
     var d = I18N[code] || I18N.en;
     document.documentElement.lang = code;
     document.documentElement.dir = d.rtl ? "rtl" : "ltr";
